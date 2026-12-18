@@ -1,0 +1,37 @@
+{
+  "name": "ecostake",
+  "version": "0.1.0",
+  "private": true,
+  "description": "EcoStake (ECO) — AI-Agent-Native Ecological Finance Protocol",
+  "license": "MIT",
+  "scripts": {
+    "build": "turbo run build",
+    "test": "turbo run test",
+    "test:invariants": "pnpm --filter @ecostake/contracts test:invariants",
+    "lint": "turbo run lint",
+    "clean": "turbo run clean",
+    "preflight:sepolia": "tsx scripts/preflight-sepolia.ts",
+    "sync:sepolia": "tsx scripts/sync-deployment.ts 84532",
+    "deploy:sepolia": "pnpm preflight:sepolia && cd packages/contracts && forge script script/Deploy.s.sol:Deploy --rpc-url https://sepolia.base.org --broadcast --verify -vvvv && cd ../.. && pnpm sync:sepolia",
+    "deploy:sepolia:dry-run": "pnpm preflight:sepolia && cd packages/contracts && forge script script/Deploy.s.sol:Deploy --rpc-url https://sepolia.base.org -vvv",
+    "fleet:build": "docker compose build",
+    "fleet:up": "docker compose up -d",
+    "fleet:down": "docker compose down",
+    "fleet:logs": "docker compose logs -f",
+    "fleet:status": "docker compose ps",
+    "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md}\"",
+    "format:check": "prettier --check \"**/*.{ts,tsx,js,jsx,json,md}\"",
+    "format:contracts": "export PATH=\"$HOME/.foundry/bin:$PATH\" && cd packages/contracts && forge fmt"
+  },
+  "devDependencies": {
+    "prettier": "^3.4.0",
+    "prettier-plugin-solidity": "^1.4.0",
+    "tsx": "^4.19.0",
+    "turbo": "^2.4.0",
+    "typescript": "^5.7.0"
+  },
+  "packageManager": "pnpm@9.15.0",
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

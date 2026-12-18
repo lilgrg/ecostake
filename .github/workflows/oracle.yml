@@ -1,0 +1,32 @@
+name: Oracle CI
+
+on:
+  push:
+    paths:
+      - "packages/oracle/**"
+      - "packages/sdk/**"
+  pull_request:
+    paths:
+      - "packages/oracle/**"
+      - "packages/sdk/**"
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - uses: pnpm/action-setup@v2
+        with:
+          version: 9
+      - uses: actions/setup-node@v3
+        with:
+          node-version: 20
+          cache: "pnpm"
+      - name: Install dependencies
+        run: pnpm install
+      - name: Build SDK
+        run: pnpm --filter @ecostake/sdk build
+      - name: Build Oracle
+        run: pnpm --filter @ecostake/oracle build
+      - name: Test Oracle
+        run: pnpm --filter @ecostake/oracle test

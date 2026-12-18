@@ -1,0 +1,16 @@
+{
+  "name": "@ecostake/contracts",
+  "version": "0.1.0",
+  "private": true,
+  "description": "EcoStake Protocol Smart Contracts",
+  "license": "MIT",
+  "scripts": {
+    "build": "forge build",
+    "test": "forge test -vvv",
+    "test:invariants": "forge test --match-contract GuardrailsInvariant -vvv",
+    "test:gas": "forge test --gas-report",
+    "clean": "forge clean",
+    "lint": "forge fmt --check",
+    "format": "forge fmt"
+  }
+}

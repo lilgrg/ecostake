@@ -1,0 +1,28 @@
+{
+  "name": "@ecostake/agents",
+  "version": "0.1.0",
+  "private": true,
+  "description": "EcoStake Reference AI Agent Bots — Verifier, Curator, and Sentinel Agents",
+  "license": "MIT",
+  "main": "./dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start:verifier": "tsx src/verifier/index.ts",
+    "start:curator": "tsx src/curator/index.ts",
+    "start:sentinel": "tsx src/sentinel/index.ts",
+    "test": "vitest run",
+    "lint": "tsc --noEmit",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@ecostake/oracle": "workspace:*",
+    "@ecostake/sdk": "workspace:*",
+    "viem": "^2.25.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0",
+    "vitest": "^3.0.0"
+  }
+}

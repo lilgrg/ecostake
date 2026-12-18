@@ -1,0 +1,20 @@
+{
+  "chainId": 84532,
+  "network": "base-sepolia",
+  "contracts": {
+    "burnController": "0x2be7082084a2d9ef41fd41c1f33971ba1d37d295",
+    "ecoToken": "0x760d22687ef51f45e2f1e954ec19a6ce2ecdadd6",
+    "treasury": "0xb41df0710fffda9783a93e33a3f04ff0b583cf10",
+    "treasuryPolicy": "0x9f01b5dee45a6a7b8d4c484d2a6973eca3a058da",
+    "humanOverride": "0xcde6bf0bc36d2bf55d15afeb1b1b14ea311c9948",
+    "insurance": "0xfd26d257a2f7af57a9d5a483c3c9885cf73f31ca",
+    "agentRegistry": "0xf0be4469639903f185cd710dcdbde038e5bd95a2",
+    "paymaster": "0x5334f37cb84a8ef33f4220bb3e4d6d4588ef1a3e",
+    "projectRegistry": "0x33f1a1aad627a71dcded0686a2ce4c08b772fb13",
+    "mrvOracle": "0x33009affe0252979e93bf8d754e3605e55e171cf",
+    "staking": "0x5165616c757545fc88fa9ef1cfa94d20faeb0c5a",
+    "vesting": "0xc150be7a0fad3860704bcfa37a844d073ed5dd3a",
+    "timelock": "0x3dacab95f3357beee42b201603100fbde35d37c6",
+    "governor": "0x275394866522c7056ded8acc48009440aa2abb60"
+  }
+}

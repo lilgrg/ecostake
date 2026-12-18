@@ -1,0 +1,144 @@
+services:
+  # ----------------------------------------------------------------------------
+  # 1. MRV Oracle Daemon (Continuous 4-Layer Ecological Verification)
+  # ----------------------------------------------------------------------------
+  oracle-daemon:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ecostake-oracle-daemon
+    restart: unless-stopped
+    command: ["pnpm", "--filter", "@ecostake/oracle", "start:daemon"]
+    environment:
+      - NODE_ENV=production
+      - CHAIN_ID=${CHAIN_ID:-84532}
+      - BASE_SEPOLIA_RPC_URL=${BASE_SEPOLIA_RPC_URL:-https://sepolia.base.org}
+      - ORACLE_PRIVATE_KEY=${ORACLE_PRIVATE_KEY:-${DEPLOYER_PRIVATE_KEY}}
+      - SENTINEL_HUB_CLIENT_ID=${SENTINEL_HUB_CLIENT_ID:-}
+      - SENTINEL_HUB_CLIENT_SECRET=${SENTINEL_HUB_CLIENT_SECRET:-}
+      - OPENSENSEMAP_API_URL=${OPENSENSEMAP_API_URL:-https://api.opensensemap.org}
+      - POLL_INTERVAL_MS=30000
+      - PORT=9100
+    ports:
+      - "9100:9100"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9100/healthz"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "20m"
+        max-file: "3"
+
+  # ----------------------------------------------------------------------------
+  # 2. Verifier Agent Bot (Automated EAS On-Chain Impact Attestor)
+  # ----------------------------------------------------------------------------
+  verifier-bot:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ecostake-verifier-bot
+    restart: unless-stopped
+    command: ["pnpm", "--filter", "@ecostake/agents", "start:verifier"]
+    environment:
+      - NODE_ENV=production
+      - CHAIN_ID=${CHAIN_ID:-84532}
+      - BASE_SEPOLIA_RPC_URL=${BASE_SEPOLIA_RPC_URL:-https://sepolia.base.org}
+      - VERIFIER_PRIVATE_KEY=${VERIFIER_PRIVATE_KEY:-${DEPLOYER_PRIVATE_KEY}}
+      - POLL_INTERVAL_MS=30000
+      - PORT=9101
+    ports:
+      - "9101:9101"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9101/healthz"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "20m"
+        max-file: "3"
+
+  # ----------------------------------------------------------------------------
+  # 3. Curator Agent Bot (Quality Gate Evaluator & Governance Voter)
+  # ----------------------------------------------------------------------------
+  curator-bot:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ecostake-curator-bot
+    restart: unless-stopped
+    command: ["pnpm", "--filter", "@ecostake/agents", "start:curator"]
+    environment:
+      - NODE_ENV=production
+      - CHAIN_ID=${CHAIN_ID:-84532}
+      - BASE_SEPOLIA_RPC_URL=${BASE_SEPOLIA_RPC_URL:-https://sepolia.base.org}
+      - CURATOR_PRIVATE_KEY=${CURATOR_PRIVATE_KEY:-${DEPLOYER_PRIVATE_KEY}}
+      - POLL_INTERVAL_MS=60000
+      - PORT=9102
+    ports:
+      - "9102:9102"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9102/healthz"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "20m"
+        max-file: "3"
+
+  # ----------------------------------------------------------------------------
+  # 4. Sentinel Agent Bot (Canopy Watchdog & Dispute Escalator)
+  # ----------------------------------------------------------------------------
+  sentinel-bot:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ecostake-sentinel-bot
+    restart: unless-stopped
+    command: ["pnpm", "--filter", "@ecostake/agents", "start:sentinel"]
+    environment:
+      - NODE_ENV=production
+      - CHAIN_ID=${CHAIN_ID:-84532}
+      - BASE_SEPOLIA_RPC_URL=${BASE_SEPOLIA_RPC_URL:-https://sepolia.base.org}
+      - SENTINEL_PRIVATE_KEY=${SENTINEL_PRIVATE_KEY:-${DEPLOYER_PRIVATE_KEY}}
+      - POLL_INTERVAL_MS=45000
+      - PORT=9103
+    ports:
+      - "9103:9103"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9103/healthz"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "20m"
+        max-file: "3"
+
+  # ----------------------------------------------------------------------------
+  # 5. Prometheus Metrics Scraper (Optional Telemetry Collector)
+  # ----------------------------------------------------------------------------
+  prometheus:
+    image: prom/prometheus:v2.54.1
+    container_name: ecostake-prometheus
+    restart: unless-stopped
+    volumes:
+      - ./docker/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    ports:
+      - "9090:9090"
+    depends_on:
+      - oracle-daemon
+      - verifier-bot
+      - curator-bot
+      - sentinel-bot

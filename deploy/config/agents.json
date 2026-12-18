@@ -1,0 +1,22 @@
+{
+  "levels": {
+    "Observer": {
+      "stakeRequirement": 0,
+      "reputationThreshold": 0
+    },
+    "Worker": {
+      "stakeRequirement": 1000,
+      "reputationThreshold": 0
+    },
+    "Delegate": {
+      "stakeRequirement": 10000,
+      "reputationThreshold": 80
+    },
+    "Steward": {
+      "stakeRequirement": 50000,
+      "reputationThreshold": 95
+    }
+  },
+  "registrationFee": 100,
+  "insuranceFeeBps": 500
+}
